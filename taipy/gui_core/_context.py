@@ -660,13 +660,19 @@ class _GuiCoreContext(_CoreEventConsumerBase):
                 or _invoke_action(e, t.cast(str, col), col_type, False, action, val, col_fn)
             ]
             # level 3 filtering
-            filtered_list = [
-                e
-                if isinstance(e, DataNode)
-                else self.filter_entities(d, t.cast(str, col), col_type, False, action, val, col_fn)
-                for e in filtered_list
-                for d in (t.cast(list, t.cast(list, e)[2]) if isinstance(e, list) else [e])
-            ]
+            level3_list: t.List[t.Any] = []
+            for e in filtered_list:
+                if isinstance(e, DataNode):
+                    level3_list.append(e)
+                    continue
+                for d in t.cast(list, t.cast(list, e)[2]) if isinstance(e, list) else [e]:
+                    if isinstance(d, list):
+                        level3_list.append(
+                            self.filter_entities(d, t.cast(str, col), col_type, False, action, val, col_fn)
+                        )
+                    elif _invoke_action(d, t.cast(str, col), col_type, False, action, val, col_fn):
+                        level3_list.append(d)
+            filtered_list = level3_list
         # remove empty cycles
         return [e for e in filtered_list if isinstance(e, DataNode) or (isinstance(e, (tuple, list)) and len(e[2]))]
 
