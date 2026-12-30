@@ -23,8 +23,7 @@ def test_toggle_builder(gui: Gui, helpers):
 def test_toggle_allow_unselected_builder(gui: Gui, helpers):
     with tgb.Page(frame=None) as page:
         tgb.toggle(allow_unselect=True, lov="1;2")  # type: ignore[attr-defined]
-    expected_list = ["<Toggle",
-                     'allowUnselect="{!true']
+    expected_list = ["<Toggle", 'allowUnselect="{!true']
     helpers.test_control_builder(gui, page, expected_list)
 
 

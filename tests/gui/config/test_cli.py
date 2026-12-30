@@ -234,6 +234,7 @@ use_reloader = "false:bool"
         assert service_config["use_reloader"]
         gui.stop()
 
+
 def test_clean_config():
     gui_config = Config.configure_gui(dark_mode=False)
 

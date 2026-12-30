@@ -110,7 +110,7 @@ class CoreSection(UniqueSection):
 
     @property
     def root_folder(self) -> str:
-        """ Path of the base folder for the taipy application.
+        """Path of the base folder for the taipy application.
 
         The default value is "./taipy/".
         """

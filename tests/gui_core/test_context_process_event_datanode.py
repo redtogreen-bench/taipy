@@ -19,19 +19,18 @@ from taipy.gui_core._context import _GuiCoreContext
 
 
 class TestGuiCoreContextProcessDatanodeEvent:
-
     @pytest.mark.parametrize("operation", [EventOperation.CREATION, EventOperation.UPDATE])
     def test_datanode_event(self, operation):
-        event = Event(entity_type=EventEntityType.DATA_NODE,
-                      operation=operation,
-                      entity_id="whatever")
+        event = Event(entity_type=EventEntityType.DATA_NODE, operation=operation, entity_id="whatever")
         gui_core_context = _GuiCoreContext(Gui())
         gui_core_context.data_nodes_by_owner = defaultdict(list)
         gui_core_context.data_nodes_by_owner["owner_id"] = [DataNode(config_id="cfg_id", scope=Scope.SCENARIO)]
         assert len(gui_core_context.data_nodes_by_owner) == 1
 
-        with (patch("taipy.gui.gui.Gui._broadcast") as mock_broadcast,
-              patch("taipy.gui.gui.Gui._get_authorization") as mock_get_auth):
+        with (
+            patch("taipy.gui.gui.Gui._broadcast") as mock_broadcast,
+            patch("taipy.gui.gui.Gui._get_authorization") as mock_get_auth,
+        ):
             gui_core_context.process_event(event=event)
 
             mock_get_auth.assert_called_once_with(system=True)
@@ -39,16 +38,16 @@ class TestGuiCoreContextProcessDatanodeEvent:
             mock_broadcast.assert_called_once_with("core_changed", {"datanode": "whatever"}, None)
 
     def test_datanode_deletion_event(self):
-        event = Event(entity_type=EventEntityType.DATA_NODE,
-                      operation=EventOperation.DELETION,
-                      entity_id="whatever")
+        event = Event(entity_type=EventEntityType.DATA_NODE, operation=EventOperation.DELETION, entity_id="whatever")
         gui_core_context = _GuiCoreContext(Gui())
         gui_core_context.data_nodes_by_owner = defaultdict(list)
         gui_core_context.data_nodes_by_owner["owner_id"] = [DataNode(config_id="cfg_id", scope=Scope.SCENARIO)]
         assert len(gui_core_context.data_nodes_by_owner) == 1
 
-        with (patch("taipy.gui.gui.Gui._broadcast") as mock_broadcast,
-              patch("taipy.gui.gui.Gui._get_authorization") as mock_get_auth):
+        with (
+            patch("taipy.gui.gui.Gui._broadcast") as mock_broadcast,
+            patch("taipy.gui.gui.Gui._get_authorization") as mock_get_auth,
+        ):
             gui_core_context.process_event(event=event)
 
             mock_get_auth.assert_called_once_with(system=True)

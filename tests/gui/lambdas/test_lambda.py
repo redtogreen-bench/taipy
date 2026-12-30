@@ -18,6 +18,7 @@ def test_lambda_1(gui: Gui, test_client, helpers):
     expected_list = ['onAction="__lambda_', "_TPMDL_1"]
     helpers.test_control_md(gui, md_string, expected_list)
 
+
 def test_lambda_2(gui: Gui, test_client, helpers):
     expected_list = ['onAction="__lambda_', "_TPMDL_1"]
     gui.add_page("test", exported_page)

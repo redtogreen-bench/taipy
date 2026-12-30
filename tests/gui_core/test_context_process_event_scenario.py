@@ -18,23 +18,24 @@ from taipy.gui_core._context import _GuiCoreContext
 
 
 class TestGuiCoreContextProcessScenarioEvent:
-
-    @pytest.mark.parametrize("operation, scenario_is_valid", [(EventOperation.CREATION, True),
-                                                              (EventOperation.CREATION, False),
-                                                              (EventOperation.UPDATE, True),
-                                                              (EventOperation.UPDATE, False),
-                                                              (EventOperation.SUBMISSION, True),
-                                                              (EventOperation.SUBMISSION, False),
-                                                              ])
+    @pytest.mark.parametrize(
+        "operation, scenario_is_valid",
+        [
+            (EventOperation.CREATION, True),
+            (EventOperation.CREATION, False),
+            (EventOperation.UPDATE, True),
+            (EventOperation.UPDATE, False),
+            (EventOperation.SUBMISSION, True),
+            (EventOperation.SUBMISSION, False),
+        ],
+    )
     def test_scenario_event(self, operation, scenario_is_valid):
         scenario_id = "scenario_id"
-        event = Event(entity_type=EventEntityType.SCENARIO,
-                      operation=operation,
-                      entity_id=scenario_id)
+        event = Event(entity_type=EventEntityType.SCENARIO, operation=operation, entity_id=scenario_id)
         with (
             patch("taipy.gui.gui.Gui._broadcast") as mock_broadcast,
             patch("taipy.gui_core._context.is_readable") as mock_is_readable,
-            patch("taipy.gui.gui.Gui._get_authorization") as mock_get_auth
+            patch("taipy.gui.gui.Gui._get_authorization") as mock_get_auth,
         ):
             mock_is_readable.return_value = scenario_is_valid
             gui_core_context = _GuiCoreContext(Gui())
@@ -48,13 +49,11 @@ class TestGuiCoreContextProcessScenarioEvent:
 
     @pytest.mark.parametrize("scenario_is_valid", [True, False])
     def test_scenario_deletion(self, scenario_is_valid):
-        event = Event(entity_type=EventEntityType.SCENARIO,
-                      operation=EventOperation.DELETION,
-                      entity_id="scenario_id")
+        event = Event(entity_type=EventEntityType.SCENARIO, operation=EventOperation.DELETION, entity_id="scenario_id")
         with (
             patch("taipy.gui.gui.Gui._broadcast") as mock_broadcast,
             patch("taipy.gui_core._context.is_readable") as mock_is_readable,
-            patch("taipy.gui.gui.Gui._get_authorization") as mock_get_auth
+            patch("taipy.gui.gui.Gui._get_authorization") as mock_get_auth,
         ):
             mock_is_readable.return_value = scenario_is_valid
             gui_core_context = _GuiCoreContext(Gui())
@@ -62,4 +61,3 @@ class TestGuiCoreContextProcessScenarioEvent:
 
             mock_get_auth.assert_called_once_with(system=True)
             mock_broadcast.assert_called_once_with("core_changed", {"scenario": "scenario_id"}, None)
-

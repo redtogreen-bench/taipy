@@ -357,7 +357,6 @@ def test_publish_creation_event():
 
 
 def test_publish_update_event():
-
     dn_config = Config.configure_data_node("dn_config")
     task_config = Config.configure_task("task_config", print, [dn_config])
     scenario_config = Config.configure_scenario(
@@ -934,7 +933,7 @@ def test_register_multiple_topics():
     retrieved_topics, retrieved_registration = find_registration_and_topics(id_0)
     assert retrieved_topics == set()
     assert retrieved_registration is None
-    assert len(Notifier._topics_registrations_list) == 4 # The 4 topics from registration_1
+    assert len(Notifier._topics_registrations_list) == 4  # The 4 topics from registration_1
     for topic in registration_1.topics:
         assert topic in Notifier._topics_registrations_list
         assert len(Notifier._topics_registrations_list[topic]) == 1

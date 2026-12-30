@@ -16,7 +16,7 @@ def test_content_builder(gui: Gui, test_client, helpers):
     with tgb.Page(frame=None) as page:
         tgb.content()
     expected_list = [
-        '<PageContent ',
-        '/>',
+        "<PageContent ",
+        "/>",
     ]
     helpers.test_control_builder(gui, page, expected_list)

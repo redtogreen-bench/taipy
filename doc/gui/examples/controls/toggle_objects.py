@@ -25,18 +25,14 @@ class User:
     name: str
     birth_year: int
 
+
 # Create a list of users to be managed
-users = [
-    User(231, "Johanna", 1987),
-    User(125, "John", 1979),
-    User(4,   "Peter", 1968),
-    User(31,  "Mary", 1974)
-    ]
+users = [User(231, "Johanna", 1987), User(125, "John", 1979), User(4, "Peter", 1968), User(31, "Mary", 1974)]
 
 # Initialize the selected user to the third user in the list (Peter)
 user_sel = users[2]
 
-page ="""
+page = """
 <|{user_sel}|toggle|lov={users}|type=User|adapter={lambda u: (u.id, u.name)}|>
 
 User: <|{user_sel.name}|>

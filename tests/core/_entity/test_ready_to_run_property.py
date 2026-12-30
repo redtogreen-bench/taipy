@@ -103,9 +103,7 @@ def test_scenario_not_submittable_if_one_input_edit_in_progress():
     assert dn_1.id in _ReadyToRunProperty._submittable_id_datanodes[s.id]._reasons
     assert dn_1.id in _ReadyToRunProperty._datanode_id_submittables
     assert s.id in _ReadyToRunProperty._datanode_id_submittables[dn_1.id]
-    assert _ReadyToRunProperty._submittable_id_datanodes[s.id]._reasons[dn_1.id] == {
-        DataNodeEditInProgress(dn_1.id)
-    }
+    assert _ReadyToRunProperty._submittable_id_datanodes[s.id]._reasons[dn_1.id] == {DataNodeEditInProgress(dn_1.id)}
     assert _ReadyToRunProperty._submittable_id_datanodes[s.id].reasons == f"DataNode '{dn_1.id}' is being edited."
 
 

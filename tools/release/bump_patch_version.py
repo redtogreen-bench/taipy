@@ -20,20 +20,26 @@ from common import Package, Version
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Increments the patch version number of a package.",
-                                     formatter_class=argparse.RawTextHelpFormatter)
+    parser = argparse.ArgumentParser(
+        description="Increments the patch version number of a package.", formatter_class=argparse.RawTextHelpFormatter
+    )
+
     # <package> argument
     def _check_package(value: str) -> str:
         n_value = value.lower()
         if n_value in Package.names(True) or value == "all":
             return n_value
         raise argparse.ArgumentTypeError(f"'{value}' is not a valid Taipy package name.")
-    parser.add_argument("package",
-                        type=_check_package,
-                        action="store",  help="""The name of the package to increment the patch version number.
+
+    parser.add_argument(
+        "package",
+        type=_check_package,
+        action="store",
+        help="""The name of the package to increment the patch version number.
 This should be the short name of a Taipy package (common, core...) or 'taipy'.
 If can also be set to 'ALL' then all packages are impacted.
-""")
+""",
+    )
     args = parser.parse_args()
 
     for package_name in [args.package] if args.package != "all" else Package.names(True):
@@ -42,6 +48,7 @@ If can also be set to 'ALL' then all packages are impacted.
         if version.ext:
             raise ValueError(f"Package version for '{package.name}' has an extension ({version.full_name}).")
         package.save_version(Version(version.major, version.minor, version.patch + 1))
+
 
 if __name__ == "__main__":
     main()

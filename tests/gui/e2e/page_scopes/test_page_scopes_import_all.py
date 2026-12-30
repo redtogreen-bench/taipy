@@ -27,6 +27,7 @@ def helpers_assert_value(page, numa, numb):
     assert page.query_selector("#num_a").inner_text() == numa
     assert page.query_selector("#num_b").inner_text() == numb
 
+
 @pytest.mark.timeout(300)
 @pytest.mark.teste2e
 @pytest.mark.filterwarnings("ignore::Warning")

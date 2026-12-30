@@ -83,7 +83,7 @@ class RestConfig(UniqueSection):
                 self._HOST_KEY: self._host,
                 self._USE_HTTPS_KEY: self._use_https,
                 self._SSL_CERT_KEY: self._ssl_cert,
-                self._SSL_KEY_KEY: self._ssl_key
+                self._SSL_KEY_KEY: self._ssl_key,
             }.items()
             if value is not None
         }
@@ -171,7 +171,7 @@ class RestConfig(UniqueSection):
         use_https: Optional[bool] = None,
         ssl_cert: Optional[str] = None,
         ssl_key: Optional[str] = None,
-        **properties
+        **properties,
     ) -> "RestConfig":
         """Configure the Rest service.
 
@@ -188,12 +188,7 @@ class RestConfig(UniqueSection):
             The Rest configuration.
         """
         section = RestConfig(
-            port=port,
-            host=host,
-            use_https=use_https,
-            ssl_cert=ssl_cert,
-            ssl_key=ssl_key,
-            **properties
+            port=port, host=host, use_https=use_https, ssl_cert=ssl_cert, ssl_key=ssl_key, **properties
         )
         Config._register(section)
         return Config.unique_sections[RestConfig.name]

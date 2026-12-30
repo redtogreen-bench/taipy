@@ -39,15 +39,15 @@ class TestReloader:
         dn = tp.create_global_data_node(Config.configure_data_node("dn1", scope=tp.Scope.GLOBAL))
         assert len(dn.edits) == 0
         edit = {"comments": "inside", "timestamp": datetime.now()}
-        dn._edits.append(edit) # add a new edit in memory without saving the data node
+        dn._edits.append(edit)  # add a new edit in memory without saving the data node
         reloader = _Reloader()
         with reloader:
             assert reloader._context_depth == 1
             assert reloader._no_reload_context
-            assert len(dn.edits) == 1 # The dn is not reloaded so the edit is still there
+            assert len(dn.edits) == 1  # The dn is not reloaded so the edit is still there
         assert reloader._context_depth == 0
         assert not reloader._no_reload_context
-        assert len(dn.edits) == 0 # The dn is reloaded so the edit is removed
+        assert len(dn.edits) == 0  # The dn is reloaded so the edit is removed
 
     def test_nested_contexts(self):
         dn = tp.create_global_data_node(Config.configure_data_node("dn1", scope=tp.Scope.GLOBAL))
@@ -58,24 +58,24 @@ class TestReloader:
         with reloader:
             assert reloader._context_depth == 1
             assert reloader._no_reload_context
-            assert len(dn.edits) == 1 # The dn is not reloaded so the edit is still there
+            assert len(dn.edits) == 1  # The dn is not reloaded so the edit is still there
             with reloader:
                 assert reloader._context_depth == 2
                 assert reloader._no_reload_context
-                assert len(dn.edits) == 1 # The dn is not reloaded so the edit is still there
+                assert len(dn.edits) == 1  # The dn is not reloaded so the edit is still there
                 with reloader:
                     assert reloader._context_depth == 3
                     assert reloader._no_reload_context
-                    assert len(dn.edits) == 1 # The dn is not reloaded so the edit is still there
+                    assert len(dn.edits) == 1  # The dn is not reloaded so the edit is still there
                 assert reloader._context_depth == 2
                 assert reloader._no_reload_context
-                assert len(dn.edits) == 1 # The dn is not reloaded so the edit is still there
+                assert len(dn.edits) == 1  # The dn is not reloaded so the edit is still there
             assert reloader._context_depth == 1
             assert reloader._no_reload_context
-            assert len(dn.edits) == 1 # The dn is not reloaded so the edit is still there
+            assert len(dn.edits) == 1  # The dn is not reloaded so the edit is still there
         assert reloader._context_depth == 0
         assert not reloader._no_reload_context
-        assert len(dn.edits) == 0 # The dn is reloaded so the edit is removed
+        assert len(dn.edits) == 0  # The dn is reloaded so the edit is removed
 
     def test_exception_handling(self):
         reloader = _Reloader()

@@ -22,20 +22,17 @@ import numpy as np
 import matplotlib.pyplot as plt
 from taipy.gui import Gui, Markdown
 
-fig = plt.figure(figsize=(5,4))
+fig = plt.figure(figsize=(5, 4))
 xx = np.arange(0, 2 * np.pi, 0.01)
 plot = fig.subplots(1, 1)
 plot.fill(xx, np.sin(xx), facecolor="none", edgecolor="purple", linewidth=2)
 
-page = Markdown("""
+page = Markdown(
+    """
 # Taipy Example for Matplotlib Integration
 <|part|content={fig}|class_name=matplotlib_example|>
-""",style={
-    ".matplotlib_example": {
-        "display": "inline-flex",
-        "width": "520px",
-        "height": "420px"
-    }}
+""",
+    style={".matplotlib_example": {"display": "inline-flex", "width": "520px", "height": "420px"}},
 )
 
 # Run the Taipy Application:

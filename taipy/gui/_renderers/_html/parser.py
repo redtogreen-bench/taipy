@@ -33,7 +33,7 @@ class _TaipyHTMLParser(HTMLParser):
         self._tag_stack = []
 
     # @override
-    def handle_starttag(self, tag, props) -> None: # type: ignore[override]
+    def handle_starttag(self, tag, props) -> None:  # type: ignore[override]
         self._tag_stack.append((tag, self._line_count))
         if tag == "html":
             return

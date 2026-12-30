@@ -18,7 +18,7 @@ import datetime
 from taipy.gui import Gui
 
 start_date = datetime.date(1756, 1, 27)
-end_date   = datetime.date(1791, 12, 5)
+end_date = datetime.date(1791, 12, 5)
 dates = [start_date, end_date]
 
 page = "<|{dates}|date_range|>"

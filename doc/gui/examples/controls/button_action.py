@@ -17,9 +17,11 @@ from taipy.gui import Gui
 
 text = None
 
+
 def button_pressed(state, id: str, payload: dict):
     # React to the button press action.
     state.text = f"The button '{id}' was pressed and called action '{payload.get('action')}'."
+
 
 page = """
 <|Button Label|button|id=button1|on_action=button_pressed|>

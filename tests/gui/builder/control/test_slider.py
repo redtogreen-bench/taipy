@@ -32,10 +32,7 @@ def test_slider_with_min_max_builder(gui: Gui, test_client, helpers):
     gui._bind_var_val("x", 0)
     with tgb.Page(frame=None) as page:
         tgb.slider(value="{x}", min=-10, max=10)  # type: ignore[attr-defined]
-    expected_list = ["<Slider",
-                     'min="{!-10.0',
-                     'max="{!10.0',
-                     'defaultValue="{!0']
+    expected_list = ["<Slider", 'min="{!-10.0', 'max="{!10.0', 'defaultValue="{!0']
     helpers.test_control_builder(gui, page, expected_list)
 
 
@@ -71,8 +68,7 @@ def test_slider_with_boolean_labels_builder(gui: Gui, helpers):
     gui._set_frame(inspect.currentframe())
     with tgb.Page(frame=None) as page:
         tgb.slider(value="{sel}", lov="Item 1;Item 2;Item 3", labels=True)  # type: ignore[attr-defined]
-    expected_list = ["<Slider",
-                     'labels="{!true']
+    expected_list = ["<Slider", 'labels="{!true']
     helpers.test_control_builder(gui, page, expected_list)
 
 

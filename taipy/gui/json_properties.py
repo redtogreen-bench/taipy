@@ -19,6 +19,7 @@ class JsonProperty(ABC):
     def to_json(self) -> dict:
         raise NotImplementedError()
 
+
 @dataclass
 # Configuration for chart animations
 class ChartAnimation(JsonProperty):
@@ -35,5 +36,3 @@ class ChartAnimation(JsonProperty):
             "easing": self.easing,
             "duration": self.duration,
         }
-
-

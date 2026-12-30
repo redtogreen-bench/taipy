@@ -16,25 +16,28 @@ from taipy.gui import Gui, notify
 def test_builder_on_function(gui: Gui, test_client, helpers):
     def on_slider(state):
         notify(state, "success", f"Value: {state.value}")
+
     gui._bind_var_val("on_slider", on_slider)
     with tgb.Page(frame=None) as page:
         tgb.slider(value="{value}", on_change=on_slider)  # type: ignore[attr-defined] # noqa: B023
-    expected_list = ['<Slider','onChange="__lambda_'] # inner function is treated as lambda
+    expected_list = ["<Slider", 'onChange="__lambda_']  # inner function is treated as lambda
     helpers.test_control_builder(gui, page, expected_list)
 
 
 def test_builder_on_lambda(gui: Gui, test_client, helpers):
     with tgb.Page(frame=None) as page:
         tgb.slider(value="{value}", on_change=lambda s: notify(s, "success", f"Lambda Value: {s.value}"))  # type: ignore[attr-defined] # noqa: B023
-    expected_list = ['<Slider','onChange="__lambda_']
+    expected_list = ["<Slider", 'onChange="__lambda_']
     helpers.test_control_builder(gui, page, expected_list)
+
 
 def test_builder_callable_lambda(gui: Gui, test_client, helpers):
     with tgb.Page(frame=None) as page:
         table = tgb.table("{value}", row_class_name=lambda s: f"Lambda Value: {s.value}")  # type: ignore[attr-defined] # noqa: B023
         assert table._is_callable("row_class_name")
-    expected_list = ['<Table','rowClassName="__lambda_']
+    expected_list = ["<Table", 'rowClassName="__lambda_']
     helpers.test_control_builder(gui, page, expected_list)
+
 
 def test_builder_indexed_callable_lambda(gui: Gui, test_client, helpers):
     with tgb.Page(frame=None):

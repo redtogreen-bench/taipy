@@ -72,7 +72,7 @@ class ExampleLibrary(ElementLibrary):
                     "data": ElementProperty(PropertyType.dict),
                     "layout": ElementProperty(PropertyType.dict),
                 },
-            )
+            ),
         }
 
     # The implementation of the rendering for the "fraction" static element

@@ -18,26 +18,27 @@ from taipy.gui_core._context import _GuiCoreContext
 
 
 class TestGuiCoreContextProcessSequenceEvent:
-
-    @pytest.mark.parametrize("operation, sequence_is_valid", [(EventOperation.CREATION, True),
-                                                              (EventOperation.CREATION, False),
-                                                              (EventOperation.UPDATE, True),
-                                                              (EventOperation.UPDATE, False),
-                                                              (EventOperation.SUBMISSION, True),
-                                                              (EventOperation.SUBMISSION, False),
-                                                              ])
+    @pytest.mark.parametrize(
+        "operation, sequence_is_valid",
+        [
+            (EventOperation.CREATION, True),
+            (EventOperation.CREATION, False),
+            (EventOperation.UPDATE, True),
+            (EventOperation.UPDATE, False),
+            (EventOperation.SUBMISSION, True),
+            (EventOperation.SUBMISSION, False),
+        ],
+    )
     def test_sequence_event(self, operation, sequence_is_valid):
         seq_id = "sequence_id"
         seq_parent_ids = {"a_scenario_id", "s_id"}
         sequence = Sequence({}, [], SequenceId(seq_id), parent_ids=seq_parent_ids)
-        event = Event(entity_type=EventEntityType.SEQUENCE,
-                      operation=operation,
-                      entity_id=seq_id)
+        event = Event(entity_type=EventEntityType.SEQUENCE, operation=operation, entity_id=seq_id)
         with (
             patch("taipy.gui.gui.Gui._broadcast") as mock_broadcast,
             patch("taipy.gui_core._context.is_readable") as mock_is_readable,
             patch("taipy.gui_core._context.core_get") as mock_core_get,
-            patch("taipy.gui.gui.Gui._get_authorization") as mock_get_auth
+            patch("taipy.gui.gui.Gui._get_authorization") as mock_get_auth,
         ):
             mock_core_get.return_value = sequence
             mock_is_readable.return_value = sequence_is_valid
@@ -52,13 +53,11 @@ class TestGuiCoreContextProcessSequenceEvent:
 
     @pytest.mark.parametrize("sequence_is_valid", [True, False])
     def test_sequence_deletion(self, sequence_is_valid):
-        event = Event(entity_type=EventEntityType.SEQUENCE,
-                      operation=EventOperation.DELETION,
-                      entity_id="sequence_id")
+        event = Event(entity_type=EventEntityType.SEQUENCE, operation=EventOperation.DELETION, entity_id="sequence_id")
         with (
             patch("taipy.gui.gui.Gui._broadcast") as mock_broadcast,
             patch("taipy.gui_core._context.is_readable") as mock_is_readable,
-            patch("taipy.gui.gui.Gui._get_authorization") as mock_get_auth
+            patch("taipy.gui.gui.Gui._get_authorization") as mock_get_auth,
         ):
             mock_is_readable.return_value = sequence_is_valid
             gui_core_context = _GuiCoreContext(Gui())
@@ -72,14 +71,12 @@ class TestGuiCoreContextProcessSequenceEvent:
         seq_id = "sequence_id"
         seq_parent_ids = set()
         sequence = Sequence({}, [], SequenceId(seq_id), parent_ids=seq_parent_ids)
-        event = Event(entity_type=EventEntityType.SEQUENCE,
-                      operation=operation,
-                      entity_id=seq_id)
+        event = Event(entity_type=EventEntityType.SEQUENCE, operation=operation, entity_id=seq_id)
         with (
             patch("taipy.gui.gui.Gui._broadcast") as mock_broadcast,
             patch("taipy.gui_core._context.is_readable") as mock_is_readable,
             patch("taipy.gui_core._context.core_get") as mock_core_get,
-            patch("taipy.gui.gui.Gui._get_authorization") as mock_get_auth
+            patch("taipy.gui.gui.Gui._get_authorization") as mock_get_auth,
         ):
             mock_core_get.return_value = sequence
             mock_is_readable.return_value = True

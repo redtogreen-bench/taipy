@@ -26,12 +26,8 @@ features, label = make_classification(n_samples=1000, n_features=2, n_informativ
 random_data = pandas.DataFrame({"x": features[:, 0], "y": features[:, 1], "label": label})
 
 data_x = random_data["x"]
-class_A = [
-    random_data.loc[i, "y"] if random_data.loc[i, "label"] == 0 else numpy.nan for i in range(len(random_data))
-]
-class_B = [
-    random_data.loc[i, "y"] if random_data.loc[i, "label"] == 1 else numpy.nan for i in range(len(random_data))
-]
+class_A = [random_data.loc[i, "y"] if random_data.loc[i, "label"] == 0 else numpy.nan for i in range(len(random_data))]
+class_B = [random_data.loc[i, "y"] if random_data.loc[i, "label"] == 1 else numpy.nan for i in range(len(random_data))]
 
 data = {"x": random_data["x"], "Class A": class_A, "Class B": class_B}
 

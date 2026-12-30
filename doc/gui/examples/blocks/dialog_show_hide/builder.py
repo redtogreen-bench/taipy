@@ -18,11 +18,14 @@ from taipy.gui import Gui
 
 show_dialog = False
 
+
 def show(state):
     state.show_dialog = True
 
+
 def hide(state):
     state.show_dialog = False
+
 
 with tgb.Page() as page:
     tgb.dialog("{show_dialog}", on_action=hide)

@@ -16,11 +16,6 @@ from taipy.common.config.checker._checker import _Checker
 from .rest_checker import _RestConfigChecker
 from .rest_config import RestConfig
 
-_inject_section(
-    RestConfig,
-    "rest",
-    RestConfig.default_config(),
-    [("configure_rest", RestConfig._configure_rest)]
-)
+_inject_section(RestConfig, "rest", RestConfig.default_config(), [("configure_rest", RestConfig._configure_rest)])
 
 _Checker.add_checker(_RestConfigChecker)

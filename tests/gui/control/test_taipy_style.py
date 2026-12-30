@@ -15,7 +15,7 @@ from taipy.gui import Gui
 
 
 def test_style_in_builder(gui: Gui, helpers):
-    style = {"td": { "color": "blue"  }}  # noqa: F841
+    style = {"td": {"color": "blue"}}  # noqa: F841
     gui._set_frame(inspect.currentframe())
     md_string = "<|label|button|style={style}|>"
     expected_list = [
@@ -24,4 +24,3 @@ def test_style_in_builder(gui: Gui, helpers):
         'content="{&quot;td&quot;: &#x7B;&quot;color&quot;: &quot;blue',
     ]
     helpers.test_control_md(gui, md_string, expected_list)
-

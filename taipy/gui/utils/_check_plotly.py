@@ -14,5 +14,6 @@ from taipy.common import _module_exists
 def _is_plotly_figure(obj) -> bool:
     if _module_exists("plotly.graph_objs"):
         from plotly.graph_objs import Figure as PlotlyFigure  # type: ignore[reportMissingImports]
+
         return isinstance(obj, PlotlyFigure)
     return False

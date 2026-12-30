@@ -27,6 +27,7 @@ from taipy.core.submission.submission import Submission
 
 current_time = datetime.now()
 
+
 @pytest.fixture(scope="function")
 def current_datetime():
     return current_time

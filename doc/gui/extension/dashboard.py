@@ -12,25 +12,13 @@ from example_library import ExampleLibrary
 
 from taipy.gui import Gui
 
-set1 = {
-    "x": [1, 2, 3, 4, 4, 4, 8, 9, 10],
-    "type": "box",
-    "name": "Set 1"
-}
+set1 = {"x": [1, 2, 3, 4, 4, 4, 8, 9, 10], "type": "box", "name": "Set 1"}
 
-set2 = {
-    "x": [2, 3, 3, 3, 3, 5, 6, 6, 7],
-    "type": "box",
-    "name": "Set 2"
-}
+set2 = {"x": [2, 3, 3, 3, 3, 5, 6, 6, 7], "type": "box", "name": "Set 2"}
 
 data = [set1, set2]
 
-layout = {
-    "title": {
-        "text": "Horizontal Box Plot"
-    }
-}
+layout = {"title": {"text": "Horizontal Box Plot"}}
 
 page = """
 <|{data}|dashboard|layout={layout}|>

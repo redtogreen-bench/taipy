@@ -20,12 +20,8 @@ class User:
     def __init__(self, id, name, birth_year):
         self.id, self.name, self.birth_year = (id, name, birth_year)
 
-users = [
-    User(231, "Johanna", 1987),
-    User(125, "John", 1979),
-    User(4,   "Peter", 1968),
-    User(31,  "Mary", 1974)
-    ]
+
+users = [User(231, "Johanna", 1987), User(125, "John", 1979), User(4, "Peter", 1968), User(31, "Mary", 1974)]
 
 user_sel = users[2]
 
