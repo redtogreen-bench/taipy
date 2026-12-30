@@ -25,7 +25,7 @@ from .exceptions.exceptions import OrchestratorServiceIsAlreadyRunning
 
 
 class Orchestrator:
-    """ The Taipy Orchestrator service.
+    """The Taipy Orchestrator service.
 
     When run, the Orchestrator starts a job dispatcher which is responsible for
     dispatching the submitted jobs to an available executor for their execution.
@@ -51,7 +51,7 @@ class Orchestrator:
         pass
 
     def run(self, force_restart=False) -> None:
-        """ Start the Orchestrator service.
+        """Start the Orchestrator service.
 
         This function checks and locks the configuration, manages application's version,
         and starts a job dispatcher.

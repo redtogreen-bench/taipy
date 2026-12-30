@@ -269,6 +269,7 @@ def test_csv(gui, small_dataframe):
     assert path is not None
     assert os.path.getsize(path) > 0
 
+
 def test__from_pandas_dict(gui, small_dataframe):
     accessor = _ArrayDictDataAccessor(gui)
     pd = small_dataframe
@@ -282,6 +283,7 @@ def test__from_pandas_dict(gui, small_dataframe):
     assert ad["name"][-1] == pd["name"][-1]
     assert ad["value"][-1] == pd["value"][-1]
 
+
 def test__from_pandas_MapDict(gui, small_dataframe):
     accessor = _ArrayDictDataAccessor(gui)
     pd = small_dataframe
@@ -294,6 +296,7 @@ def test__from_pandas_MapDict(gui, small_dataframe):
     assert ad["value"][0] == pd["value"][0]
     assert ad["name"][-1] == pd["name"][-1]
     assert ad["value"][-1] == pd["value"][-1]
+
 
 def test__from_pandas_list(gui, small_dataframe):
     accessor = _ArrayDictDataAccessor(gui)

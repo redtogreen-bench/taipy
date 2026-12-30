@@ -10,4 +10,5 @@
 # specific language governing permissions and limitations under the License.
 
 """Exceptions raised by `taipy.event` package functionalities."""
+
 from .exceptions import *

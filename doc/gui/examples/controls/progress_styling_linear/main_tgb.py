@@ -23,12 +23,10 @@ with tgb.Page(
         ".taipy-progress": {
             "background-color": "red",
             "height": "30px",
-            ".MuiLinearProgress-root" : {
+            ".MuiLinearProgress-root": {
                 "height": "30px",
-                ".MuiLinearProgress-barColorPrimary": {
-                    "background-color": "green"
-                }
-            }
+                ".MuiLinearProgress-barColorPrimary": {"background-color": "green"},
+            },
         }
     }
 ) as page:

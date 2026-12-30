@@ -259,6 +259,7 @@ def test_chart_indexed_properties_with_arrays_builder(gui: Gui, helpers):
     ]
     helpers.test_control_builder(gui, page, expected_list)
 
+
 def test_chart_multi_data(gui: Gui, helpers, csvdata):
     with tgb.Page(frame=None) as page:
         tgb.chart(  # type: ignore[attr-defined]
@@ -279,7 +280,7 @@ def test_chart_multi_data(gui: Gui, helpers, csvdata):
 
 
 def test_chart_none_data(gui: Gui, helpers):
-    data=None  # noqa: F841
+    data = None  # noqa: F841
     with tgb.Page(frame=None) as page:
         tgb.chart(  # type: ignore[attr-defined]
             data="{data}",

@@ -61,7 +61,7 @@ def add_image_to_message(state: State, idx: int, text: str, image_url: str):
 # Invoked by update_message through a thread
 def update_message_with_image(gui: Gui, state_id: str, message_idx: int, text: str, image: dict):
     if src := image.get("source"):
-        time.sleep(0.2) # Apply the typewriter effect
+        time.sleep(0.2)  # Apply the typewriter effect
         invoke_callback(
             gui,
             state_id,
@@ -77,7 +77,7 @@ def update_message(state: State, json, event_type: str, for_date: str, idx: int)
         set_message(state, f"{event_type} for {for_date}:\n", idx)
 
         for event in json.get(event_type, []):
-            time.sleep(0.2) # Apply the typewriter effect
+            time.sleep(0.2)  # Apply the typewriter effect
             # Update response text
             append_to_message(state, f"\n* {event.get('year', '')}: {event.get('text', '')}", idx)
             # Invoke update_message_with_image() in a separated thread

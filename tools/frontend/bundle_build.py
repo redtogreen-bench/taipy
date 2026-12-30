@@ -52,7 +52,7 @@ def build_taipy(root_path: Path):
                 env_file.write(f"TAIPY_DIR={root_path}\n")
         my_env = os.environ.copy()
         if my_env.get("NODE_OPTIONS") is None:
-            print("Setting NODE_OPTIONS to --max-old-space-size=16384") # noqa: T201
+            print("Setting NODE_OPTIONS to --max-old-space-size=16384")  # noqa: T201
             my_env["NODE_OPTIONS"] = "--max-old-space-size=16384"
         subprocess.run(["npm", "ci"], cwd=root_path / "frontend" / "taipy", check=True, shell=with_shell, env=my_env)
         subprocess.run(

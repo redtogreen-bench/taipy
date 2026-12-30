@@ -110,7 +110,6 @@ def test_task_config_creation():
     assert task_config.scope == Scope.SCENARIO
     assert task_config.properties == {}
 
-
     task_config_2 = Config.configure_task("task2", print, other_config, output_config, skippable=True)
     assert list(Config.tasks) == ["default", task_config.id, task_config_2.id]
     assert task_config_2.skippable

@@ -45,15 +45,11 @@ def _patch_value(value: t.Any, change: t.Optional[dict] = None, remove: t.Option
                             value[idx] = _patch_value(value[idx], v)
                         if isinstance(v, list):
                             if insert:
-                                value[idx: idx] = v
+                                value[idx:idx] = v
                             else:
                                 for jdx, nv in enumerate(v, start=idx):
                                     if jdx < len(value):
-                                        value[jdx] = (
-                                            _patch_value(value[jdx], nv)
-                                            if isinstance(nv, dict)
-                                            else nv
-                                        )
+                                        value[jdx] = _patch_value(value[jdx], nv) if isinstance(nv, dict) else nv
                                     else:
                                         value.append(nv)
                         else:

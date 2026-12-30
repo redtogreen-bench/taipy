@@ -30,7 +30,7 @@ def on_action(state, var_name: str, payload: dict):
     state.msgs = msgs
 
 
-page="""
+page = """
 <|1 1 1|layout|
 <|{msgs}|chat|users={users}|show_sender={True}|>
 

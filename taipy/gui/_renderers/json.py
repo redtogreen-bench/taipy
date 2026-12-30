@@ -28,12 +28,12 @@ from ..utils.singleton import _Singleton
 
 class JsonAdapter(ABC):
     """NOT DOCUMENTED"""
+
     def register(self):
         _TaipyJsonAdapter().register(self)
 
     @abstractmethod
-    def parse(self, o) -> t.Optional[t.Any]:
-        ...  # pragma: no cover
+    def parse(self, o) -> t.Optional[t.Any]: ...  # pragma: no cover
 
 
 class _DefaultJsonAdapter(JsonAdapter):

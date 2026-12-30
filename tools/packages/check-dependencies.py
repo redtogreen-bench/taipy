@@ -16,6 +16,7 @@ It can be used:
 - To generate a Pipfile and requirements files with the latest version installables.
 - To display a summary of the dependencies to update.
 """
+
 import glob
 import itertools
 import sys

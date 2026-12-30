@@ -19,7 +19,7 @@ from taipy.common.config.unique_section import UniqueSection
 
 
 class JobConfig(UniqueSection):
-    """ Configuration fields related to the task orchestration and the jobs' executions."""
+    """Configuration fields related to the task orchestration and the jobs' executions."""
 
     name = "JOB"
 

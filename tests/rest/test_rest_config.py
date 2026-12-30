@@ -26,6 +26,7 @@ def test_rest_config_no_values():
     assert Config.rest.ssl_cert is None
     assert Config.rest.ssl_key is None
 
+
 def test_rest_config_default_values():
     Config.configure_rest()
     assert Config.rest.port == RestConfig._DEFAULT_PORT
@@ -34,17 +35,15 @@ def test_rest_config_default_values():
     assert Config.rest.ssl_cert is RestConfig._DEFAULT_SSL_CERT
     assert Config.rest.ssl_key is RestConfig._DEFAULT_SSL_KEY
 
+
 def test_rest_config_only_part_of_custom_values():
-    Config.configure_rest(
-        use_https=True,
-        ssl_cert="cert.pem",
-        ssl_key="key.pem"
-    )
+    Config.configure_rest(use_https=True, ssl_cert="cert.pem", ssl_key="key.pem")
     assert Config.rest.port == RestConfig._DEFAULT_PORT
     assert Config.rest.host == RestConfig._DEFAULT_HOST
     assert Config.rest.use_https is True
     assert Config.rest.ssl_cert == "cert.pem"
     assert Config.rest.ssl_key == "key.pem"
+
 
 def test_rest_config_custom_values_and_toml_override():
     # We override some default values with the Python API
@@ -80,13 +79,8 @@ ssl_key = "key.pem"
 
 
 def test_rest_config_custom_values_and_missing_env_var_override():
-    #we use env variables
-    Config.configure_rest(
-        port="ENV[PORT]:int",
-        host="ENV[HOST]",
-        ssl_cert="ENV[SSL_CERT]",
-        ssl_key="ENV[SSL_KEY]"
-    )
+    # we use env variables
+    Config.configure_rest(port="ENV[PORT]:int", host="ENV[HOST]", ssl_cert="ENV[SSL_CERT]", ssl_key="ENV[SSL_KEY]")
     Config.rest.use_https = "ENV[USE_HTTPS]"
     with pytest.raises(MissingEnvVariableError):
         _ = Config.rest.port
@@ -99,21 +93,18 @@ def test_rest_config_custom_values_and_missing_env_var_override():
     with pytest.raises(MissingEnvVariableError):
         _ = Config.rest.ssl_key
 
+
 def test_rest_config_custom_values_and_env_var_override():
-    with patch.dict(os.environ, {
-        "PORT": "3",
-        "HOST": "1.2.3.4",
-        "USE_HTTPS": "true",
-        "SSL_CERT": "cert.pem",
-        "SSL_KEY": "key.pem"
-    }):
+    with patch.dict(
+        os.environ, {"PORT": "3", "HOST": "1.2.3.4", "USE_HTTPS": "true", "SSL_CERT": "cert.pem", "SSL_KEY": "key.pem"}
+    ):
         # we use env variables
         Config.configure_rest(
             port="ENV[PORT]:int",
             host="ENV[HOST]",
             use_https="ENV[USE_HTTPS]:bool",
             ssl_cert="ENV[SSL_CERT]",
-            ssl_key="ENV[SSL_KEY]"
+            ssl_key="ENV[SSL_KEY]",
         )
         assert Config.rest.port == 3
         assert Config.rest.host == "1.2.3.4"

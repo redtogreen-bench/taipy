@@ -27,14 +27,14 @@ colors = [30, 40, 50, 60, 70]  # Bubble color values that will be mapped to shad
 # Scatter plot
 # The `c` parameter uses the `colors` list to map values to the colormap (cmap)
 # The `edgecolors` parameter sets the color of the edges around the bubbles
-plt.scatter(x, y, s=sizes, c=colors, cmap='Greens', edgecolors='black', linewidths=1)
-plt.xlabel('X-axis')
-plt.ylabel('Y-axis')
-plt.title('Matplotlib 2D Scatter Plot')
+plt.scatter(x, y, s=sizes, c=colors, cmap="Greens", edgecolors="black", linewidths=1)
+plt.xlabel("X-axis")
+plt.ylabel("Y-axis")
+plt.title("Matplotlib 2D Scatter Plot")
 
 # Adding labels next to each point
 for i in range(len(x)):
-    plt.text(x[i] + 0.1, y[i] - 0.1, f'Point {i+1}', fontsize=9, ha='left')
+    plt.text(x[i] + 0.1, y[i] - 0.1, f"Point {i+1}", fontsize=9, ha="left")
 
 # Creating legend entries for each point
 # Each entry corresponds to a point, with the color and label indicating the point's position.
@@ -43,13 +43,17 @@ for i in range(len(x)):
 # The `markeredgewidth` sets the width of the edge.
 handles = [
     plt.Line2D(
-        [0], [0], marker='o', color='w',
+        [0],
+        [0],
+        marker="o",
+        color="w",
         markerfacecolor=plt.cm.Greens(color / max(colors)),
         markersize=10,  # Adjust the size for visibility
-        label=f'Point {i+1}',
+        label=f"Point {i+1}",
         markeredgewidth=1,  # Thickness of the edge color
-        markeredgecolor='black'  # Edge color to match the plot
-    ) for i, color in enumerate(colors)
+        markeredgecolor="black",  # Edge color to match the plot
+    )
+    for i, color in enumerate(colors)
 ]
 
 # Placing the legend on the left side of the chart
@@ -59,25 +63,28 @@ plt.legend(handles=handles, title="Points", loc="center left", bbox_to_anchor=(1
 plt.tight_layout(rect=[0, 0, 1, 1])
 
 # Save the figure as a PNG image
-output_dir = './images'
+output_dir = "./images"
 if not os.path.exists(output_dir):
     os.makedirs(output_dir)
 content = "./images/figure.png"
 plt.savefig(content)
 
 # Define Taipy page content
-page_content = Markdown("""
+page_content = Markdown(
+    """
 # Matplotlib 2D Scatter Plot
 <|{content}|image|class_name=scatter-plot|>
-""", style={
-    ".scatter-plot": {
-        "display": "block",
-        "margin": "auto",
-        "max-width": "100% !important",
-        "width": "max-content !important",
-        "height": "max-content !important"
-    }
-})
+""",
+    style={
+        ".scatter-plot": {
+            "display": "block",
+            "margin": "auto",
+            "max-width": "100% !important",
+            "width": "max-content !important",
+            "height": "max-content !important",
+        }
+    },
+)
 
 if __name__ == "__main__":
     Gui(page_content).run(title="Chart-Scatter-Matplotlib")

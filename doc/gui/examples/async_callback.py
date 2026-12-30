@@ -35,6 +35,7 @@ async def heavy_function(state: State):
     await asyncio.sleep(5)
     state.result = "Done!"
 
+
 logs = ""
 result = "No response yet"
 

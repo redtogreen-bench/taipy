@@ -19,7 +19,6 @@ from .registration_id import RegistrationId
 
 
 class _Registration:
-
     _ID_PREFIX = "REGISTRATION"
     __SEPARATOR = "_"
 

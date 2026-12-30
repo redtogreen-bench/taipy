@@ -1038,7 +1038,7 @@ class Config:
         use_https: Optional[bool] = None,
         ssl_cert: Optional[str] = None,
         ssl_key: Optional[str] = None,
-        **properties
+        **properties,
     ) -> "RestConfig":
         """Configure the Rest service.
 

@@ -18,9 +18,11 @@ from taipy.gui import Gui
 options = [("a", "Option A"), ("b", "Option B"), ("c", "Option C"), ("d", "Option D")]
 selected = ["a", "b"]
 
+
 def menu_action(state, id, payload):
     if payload.get("args")[0] in state.selected:
-        print(f"Option {payload.get('args')[0]} is already selected") # noqa: F401, T201
+        print(f"Option {payload.get('args')[0]} is already selected")  # noqa: F401, T201
+
 
 page = """
 <|menu|lov={options}|selected={selected}|on_action=menu_action|>

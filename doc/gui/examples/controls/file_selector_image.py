@@ -22,11 +22,13 @@ from taipy.gui import Gui, State
 path = ""
 image = None
 
+
 def upload(state: State):
     img = Image.open(state.path)
     img_byte_arr = io.BytesIO()
     img.save(img_byte_arr, format="PNG")
     state.image = img_byte_arr.getvalue()
+
 
 page = """
 <|{path}|file_selector|on_action=upload|extensions=png,jpg|>

@@ -428,7 +428,7 @@ class Scenario(_Entity, Submittable, _Labeled):
         self,
         new_creation_date: Optional[datetime] = None,
         new_name: Optional[str] = None,
-        data_to_duplicate: Union[Set[str], bool] = True
+        data_to_duplicate: Union[Set[str], bool] = True,
     ) -> "Scenario":
         """Duplicate the scenario and return the new one.
 
@@ -615,7 +615,6 @@ class Scenario(_Entity, Submittable, _Labeled):
             self.sequences = _sequences  # type: ignore
             Notifier.publish(Event(EventEntityType.SEQUENCE, EventOperation.DELETION, entity_id=seq.id))
 
-
     def remove_sequences(self, sequence_names: List[str]) -> None:
         """Remove multiple sequences from the scenario.
 
@@ -725,7 +724,7 @@ class Scenario(_Entity, Submittable, _Labeled):
             data_nodes_dict.update(task.data_nodes)
         return data_nodes_dict
 
-    def __get_additional_data_nodes(self, raise_not_existing: bool=True) -> Dict[str, DataNode]:
+    def __get_additional_data_nodes(self, raise_not_existing: bool = True) -> Dict[str, DataNode]:
         from ..data._data_manager_factory import _DataManagerFactory
 
         additional_data_nodes = {}

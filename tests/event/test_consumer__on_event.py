@@ -18,20 +18,16 @@ from taipy.event.event_processor import EventProcessor
 from taipy.event.exceptions.exceptions import NoGuiDefinedInEventProcessor
 
 
-def cb_0(event: Event, extra:str):
-    ...
+def cb_0(event: Event, extra: str): ...
 
 
-def cb_1(event: Event):
-    ...
+def cb_1(event: Event): ...
 
 
-def cb_2(event: Event):
-    ...
+def cb_2(event: Event): ...
 
 
-def cb_for_state(state, event: Event):
-    ...
+def cb_for_state(state, event: Event): ...
 
 
 def test_on_event():
@@ -40,9 +36,10 @@ def test_on_event():
     consumer.on_event(callback=cb_1, entity_type=EventEntityType.SCENARIO)
     consumer.on_event(callback=cb_2, entity_type=EventEntityType.SCENARIO, entity_id="bar")
     consumer.on_event(callback=cb_0, callback_args=["baz"], operation=EventOperation.CREATION)
-    consumer.on_event(callback=cb_0, callback_args=["qux"], entity_type=EventEntityType.SEQUENCE,
-                      operation=EventOperation.SUBMISSION)
-    consumer.on_event(callback=cb_2, entity_type=EventEntityType.SCENARIO) # duplicate topic
+    consumer.on_event(
+        callback=cb_0, callback_args=["qux"], entity_type=EventEntityType.SEQUENCE, operation=EventOperation.SUBMISSION
+    )
+    consumer.on_event(callback=cb_2, entity_type=EventEntityType.SCENARIO)  # duplicate topic
 
     assert consumer._registration is not None
     registration = consumer._registration

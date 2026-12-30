@@ -18,7 +18,7 @@ import datetime
 from taipy.gui import Gui
 
 start_date = datetime.datetime(2023, 3, 26, 7, 37)
-end_date   = datetime.datetime(2023, 3, 26, 19, 2)
+end_date = datetime.datetime(2023, 3, 26, 19, 2)
 dates = [start_date, end_date]
 
 page = "<|{dates}|date_range|with_time|>"

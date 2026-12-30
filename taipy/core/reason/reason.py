@@ -68,6 +68,7 @@ class DataIsNotDuplicable(Reason, _DataNodeReasonMixin):
         Reason.__init__(self, f"Data of data node '{datanode_id}' is not duplicable")
         _DataNodeReasonMixin.__init__(self, datanode_id)
 
+
 class DataNodeEditInProgress(Reason, _DataNodeReasonMixin):
     """
     A `DataNode^` is being edited, which prevents specific actions from being performed.

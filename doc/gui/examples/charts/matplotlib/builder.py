@@ -28,15 +28,9 @@ xx = np.arange(0, 2 * np.pi, 0.01)
 plot = fig.subplots(1, 1)
 plot.fill(xx, np.sin(xx), facecolor="none", edgecolor="purple", linewidth=2)
 
-with tgb.Page(
-    style={
-        ".matplotlib_example": {
-            "display": "inline-flex", "width": "520px", "height": "420px"
-            }
-        }
-) as page:
+with tgb.Page(style={".matplotlib_example": {"display": "inline-flex", "width": "520px", "height": "420px"}}) as page:
     tgb.html("h1", "Taipy Example for Matplotlib Integration")
-    tgb.part(content="{fig}", class_name = "matplotlib_example")
+    tgb.part(content="{fig}", class_name="matplotlib_example")
 
 
 # Run the Taipy Application:
