@@ -80,7 +80,7 @@ def test_password_html(gui: Gui, helpers):
         'updateVarName="tpec_TpExPr_x_TPMDL_0"',
         'defaultValue="Hello World!"',
         'type="password"',
-        'width={100}',
+        "width={100}",
         "value={tpec_TpExPr_x_TPMDL_0}",
     ]
     helpers.test_control_html(gui, html_string, expected_list)

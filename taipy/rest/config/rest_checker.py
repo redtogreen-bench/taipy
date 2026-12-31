@@ -40,9 +40,7 @@ class _RestConfigChecker(_ConfigChecker):
 
     def _check_host(self, rest_config: RestConfig):
         if not isinstance(rest_config.host, str) or not rest_config.host:
-            self._error(
-                "host", rest_config.host, "The host of the RestConfig must be a non-empty string."
-            )
+            self._error("host", rest_config.host, "The host of the RestConfig must be a non-empty string.")
 
     def _check_https_settings(self, rest_config: RestConfig):
         if rest_config.use_https:

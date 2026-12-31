@@ -21,8 +21,9 @@ class CoreEventConsumerBase(_CoreEventConsumerBase):
     __logger = _TaipyLogger._get_logger()
 
     def __init__(self, registration_id: str, queue: SimpleQueue) -> None:
-        _warn_deprecated(deprecated="CoreEventConsumerBase",
-                         suggest="The 'taipy.event.event_processor.EventProcessor' class")
+        _warn_deprecated(
+            deprecated="CoreEventConsumerBase", suggest="The 'taipy.event.event_processor.EventProcessor' class"
+        )
         self.__logger.warning(
             "The `CoreEventConsumerBase` class is deprecated since taipy 4.1.0. "
             "Please use the `EventProcessor^` class instead."

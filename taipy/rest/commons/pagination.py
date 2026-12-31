@@ -9,8 +9,8 @@
 # an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the
 # specific language governing permissions and limitations under the License.
 
-"""Simple helper to paginate query
-"""
+"""Simple helper to paginate query"""
+
 from flask import request, url_for
 
 DEFAULT_PAGE_SIZE = 50
@@ -31,14 +31,14 @@ def paginate(query, schema):
         page=page_obj.next_num if page_obj.has_next else page_obj.page,
         per_page=per_page,
         **other_request_args,
-        **request.view_args
+        **request.view_args,
     )
     prev = url_for(
         request.endpoint,
         page=page_obj.prev_num if page_obj.has_prev else page_obj.page,
         per_page=per_page,
         **other_request_args,
-        **request.view_args
+        **request.view_args,
     )
 
     return {

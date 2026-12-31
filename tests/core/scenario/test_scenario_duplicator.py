@@ -27,6 +27,7 @@ from taipy.core.task._task_manager import _TaskManager
 def identity(x):
     return x
 
+
 def test_constructor():
     dn_config_1 = Config.configure_pickle_data_node("dn_1")
     additional_dn_config_1 = Config.configure_data_node("additional_dn_1")
@@ -59,12 +60,9 @@ def test_duplicate_scenario_scoped_dns_no_cycle_one_sequence():
     dn_config_1 = Config.configure_pickle_data_node("dn_1", default_data="data1", key1="value1")
     dn_config_2 = Config.configure_pickle_data_node("dn_2", key1="value2")
     additional_dn_config_1 = Config.configure_data_node("additional_dn_1")
-    task_config_1 = Config.configure_task("task_1",
-                                          print,
-                                          input=[dn_config_1],
-                                          output=[dn_config_2],
-                                          skippable=True,
-                                          k="v")
+    task_config_1 = Config.configure_task(
+        "task_1", print, input=[dn_config_1], output=[dn_config_2], skippable=True, k="v"
+    )
     scenario_config_1 = Config.configure_scenario("scenario_1", [task_config_1], [additional_dn_config_1])
     creation_date = datetime.now() - timedelta(minutes=1)
     name = "original"
@@ -109,6 +107,7 @@ def test_duplicate_scenario_scoped_dns_no_cycle_one_sequence():
 
     # Check data node attributes
     assert len(scenario.data_nodes) == len(new_scenario.data_nodes) == 3
+
     def assert_dn(config_id, ppties, additional_dn=False):
         dn = scenario.data_nodes[config_id]
         new_dn = new_scenario.data_nodes[config_id]
@@ -648,9 +647,8 @@ def test_data_duplication():
     dn_config_3 = Config.configure_generic_data_node("dn_3", read_fct=print)
     dn_config_4 = Config.configure_in_memory_data_node("dn_4")
     scenario_config_1 = Config.configure_scenario(
-        "scenario_1",
-        [],
-        additional_data_node_configs=[dn_config_1, dn_config_2, dn_config_3, dn_config_4])
+        "scenario_1", [], additional_data_node_configs=[dn_config_1, dn_config_2, dn_config_3, dn_config_4]
+    )
     scenario = _ScenarioManager._create(scenario_config_1)
 
     with mock.patch("taipy.core.data._data_duplicator._DataDuplicator.duplicate_data") as mck:

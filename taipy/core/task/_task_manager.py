@@ -74,9 +74,7 @@ class _TaskManager(_Manager[Task], _VersionMixin):
             data_node_configs.update([Config.data_nodes[dnc.id] for dnc in task_config.input_configs])
             data_node_configs.update([Config.data_nodes[dnc.id] for dnc in task_config.output_configs])
         _data_manager = _DataManagerFactory._build_manager()
-        data_nodes = _data_manager._bulk_get_or_create(
-            list(data_node_configs), cycle_id, scenario_id
-        )
+        data_nodes = _data_manager._bulk_get_or_create(list(data_node_configs), cycle_id, scenario_id)
         tasks_configs_and_owner_id = []
         for task_config in task_configs:
             task_dn_configs = [Config.data_nodes[dnc.id] for dnc in task_config.output_configs] + [

@@ -158,6 +158,7 @@ def test_events_published_for_writing_dn():
     assert snapshot.operation_collected.get(EventOperation.UPDATE, 0) == 5
     all_evts.stop()
 
+
 @pytest.mark.parametrize("standalone", [False, True])
 def test_events_published_for_scenario_submission(standalone):
     if standalone:

@@ -210,7 +210,7 @@ describe("Selector Component", () => {
                 type: "SEND_UPDATE_ACTION",
             });
         });
-    }); 
+    });
     describe("Selector Component with dropdown", () => {
         //dropdown
         it("displays as an empty control with arrow", async () => {

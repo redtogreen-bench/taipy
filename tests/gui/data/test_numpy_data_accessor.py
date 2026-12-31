@@ -63,9 +63,9 @@ def test_csv(gui, small_dataframe):
     assert path is not None
     assert os.path.getsize(path) > 0
 
+
 def test__from_pandas(gui):
     accessor = _NumpyDataAccessor(gui)
     ad = accessor._from_pandas(pandas.DataFrame(a_numpy_array), numpy.ndarray)
     assert isinstance(ad, numpy.ndarray)
     assert len(ad) == 3
-

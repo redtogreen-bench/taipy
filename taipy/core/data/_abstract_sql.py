@@ -307,4 +307,3 @@ class _AbstractSQLDataNode(DataNode, _TabularDataNodeMixin):
     @abstractmethod
     def _do_write(self, data, engine, connection) -> None:
         raise NotImplementedError
-

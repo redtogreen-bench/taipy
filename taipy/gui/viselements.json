@@ -2046,10 +2046,10 @@
                         "doc": "The height of the dialog, in CSS units."
                     },
                     {
-			"name": "ref_id",
-			"type": "dynamic(str)",
-			"doc": "The id of an HTML element or a query selector that identifies the reference element serving as the anchor for the dialog."
-		    }
+            "name": "ref_id",
+            "type": "dynamic(str)",
+            "doc": "The id of an HTML element or a query selector that identifies the reference element serving as the anchor for the dialog."
+            }
                 ]
             }
         ],

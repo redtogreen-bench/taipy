@@ -25,6 +25,7 @@ def test_create_registration():
     assert registration.queue.qsize() == 0
     assert len(registration.topics) == 0
 
+
 def test_create_registration_from_topic():
     registration_0 = _Registration.from_topic()
     assert isinstance(registration_0.registration_id, str)
@@ -40,9 +41,7 @@ def test_create_registration_from_topic():
     assert topic_0.attribute_name is None
 
     registration_1 = _Registration.from_topic(
-        entity_type=EventEntityType.SCENARIO,
-        entity_id="SCENARIO_scenario_id",
-        operation=EventOperation.CREATION
+        entity_type=EventEntityType.SCENARIO, entity_id="SCENARIO_scenario_id", operation=EventOperation.CREATION
     )
     assert isinstance(registration_1.registration_id, str)
     assert registration_1.registration_id.startswith(_Registration._ID_PREFIX)
@@ -73,16 +72,19 @@ def test_create_registration_from_topic():
     assert topic_2.operation == EventOperation.UPDATE
     assert topic_2.attribute_name == "tasks"
 
+
 def test_eq():
     registration = _Registration.from_topic(operation=EventOperation.DELETION)
     other_registration = _Registration()
     other_registration.registration_id = registration.registration_id
     assert registration == other_registration
 
+
 def test_ne():
     registration = _Registration.from_topic(operation=EventOperation.DELETION)
     other_registration = _Registration()
     assert registration != other_registration
+
 
 def test_add_topic():
     registration = _Registration()
@@ -97,9 +99,7 @@ def test_add_topic():
     assert topic.attribute_name is None
 
     registration.add_topic(
-        entity_type=EventEntityType.SCENARIO,
-        entity_id="SCENARIO_scenario_id",
-        operation=EventOperation.CREATION
+        entity_type=EventEntityType.SCENARIO, entity_id="SCENARIO_scenario_id", operation=EventOperation.CREATION
     )
     assert len(registration.topics) == 1
     topic = registration.topics.pop()
@@ -123,14 +123,13 @@ def test_add_topic():
     assert topic.operation == EventOperation.UPDATE
     assert topic.attribute_name == "tasks"
 
+
 def test_add_remove_topic():
     registration = _Registration()
     registration.add_topic()
     topic_0 = _Topic()
     registration.add_topic(
-        entity_type=EventEntityType.SCENARIO,
-        entity_id="SCENARIO_scenario_id",
-        operation=EventOperation.CREATION
+        entity_type=EventEntityType.SCENARIO, entity_id="SCENARIO_scenario_id", operation=EventOperation.CREATION
     )
     topic_1 = _Topic(EventEntityType.SCENARIO, "SCENARIO_scenario_id", EventOperation.CREATION)
     registration.add_topic(
@@ -146,9 +145,7 @@ def test_add_remove_topic():
     assert topic_2 in registration.topics
 
     registration.remove_topic(
-        entity_type=EventEntityType.SCENARIO,
-        entity_id="SCENARIO_scenario_id",
-        operation=EventOperation.CREATION
+        entity_type=EventEntityType.SCENARIO, entity_id="SCENARIO_scenario_id", operation=EventOperation.CREATION
     )
     assert len(registration.topics) == 2
     assert topic_0 in registration.topics

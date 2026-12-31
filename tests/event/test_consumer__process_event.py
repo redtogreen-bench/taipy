@@ -16,18 +16,32 @@ from taipy.core.notification import Event, EventEntityType, EventOperation, _Top
 from taipy.event._event_callback import _Callback
 from taipy.event.event_processor import EventProcessor
 
-collector: Dict[str, Any] = {"cb_0": 0, "cb_1": 0, "cb_2": 0, "cb_3": 0, "cb_for_state": 0,
-            "cb_scenario_creation": 0, "cb_scenario_creation_with_state": 0}
+collector: Dict[str, Any] = {
+    "cb_0": 0,
+    "cb_1": 0,
+    "cb_2": 0,
+    "cb_3": 0,
+    "cb_for_state": 0,
+    "cb_scenario_creation": 0,
+    "cb_scenario_creation_with_state": 0,
+}
 args_collector: Dict[str, List] = {}
 
 
 def init_collector():
-    return {"cb_0": 0, "cb_1": 0, "cb_2": 0, "cb_3": 0, "cb_for_state": 0,
-            "cb_scenario_creation": 0, "cb_scenario_creation_with_state": 0}, {}
+    return {
+        "cb_0": 0,
+        "cb_1": 0,
+        "cb_2": 0,
+        "cb_3": 0,
+        "cb_for_state": 0,
+        "cb_scenario_creation": 0,
+        "cb_scenario_creation_with_state": 0,
+    }, {}
 
 
-def cb_0(event: Event, gui: Optional[Gui], extra:str):
-    collector["cb_0"]+=1
+def cb_0(event: Event, gui: Optional[Gui], extra: str):
+    collector["cb_0"] += 1
     if not args_collector.get("cb_0"):
         args_collector["cb_0"] = [extra]
     else:
@@ -36,34 +50,39 @@ def cb_0(event: Event, gui: Optional[Gui], extra:str):
 
 
 def cb_1(event: Event, gui: Optional[Gui]):
-    collector["cb_1"]+=1
+    collector["cb_1"] += 1
     print(f"event created at {event.creation_date} triggered callback cb_1.")  # noqa: T201
 
 
-def cb_2(event: Event, gui: Gui,):
-    collector["cb_2"]+=1
+def cb_2(
+    event: Event,
+    gui: Gui,
+):
+    collector["cb_2"] += 1
     print(f"event created at {event.creation_date} triggered callback cb_2.")  # noqa: T201
 
 
-def cb_3(event: Event, gui: Gui, ):
-    collector["cb_3"]+=1
+def cb_3(
+    event: Event,
+    gui: Gui,
+):
+    collector["cb_3"] += 1
     print(f"event created at {event.creation_date} triggered callback cb_3.")  # noqa: T201
 
 
 def cb_for_state(state, event: Event):
-    collector["cb_for_state"]+=1
+    collector["cb_for_state"] += 1
     print(f"event created at {event.creation_date} triggered callback cb_for_state.")  # noqa: T201
 
 
 def cb_scenario_creation(event: Event, scenario: Scenario, gui: Gui, extra_arg: str):
-    collector["cb_scenario_creation"]+=1
+    collector["cb_scenario_creation"] += 1
     print(f"scenario {scenario.id} created at {event.creation_date} with {extra_arg}.")  # noqa: T201
 
 
 def cb_scenario_creation_with_state(state, event: Event, scenario: Scenario, extra_arg: str):
-    collector["cb_scenario_creation_with_state"]+=1
+    collector["cb_scenario_creation_with_state"] += 1
     print(f"scenario {scenario.id} created at {event.creation_date} with {extra_arg}.")  # noqa: T201
-
 
 
 def test_process_event(scenario):
@@ -76,8 +95,9 @@ def test_process_event(scenario):
     consumer.on_event(callback=cb_3, operation=EventOperation.CREATION)
     consumer.on_event(callback=cb_0, callback_args=["baz"], operation=EventOperation.CREATION)
     consumer.on_event(callback=cb_1, entity_type=EventEntityType.SEQUENCE, operation=EventOperation.SUBMISSION)
-    consumer.on_event(callback=cb_1, entity_type=EventEntityType.JOB,
-                      operation=EventOperation.UPDATE, attribute_name="status")
+    consumer.on_event(
+        callback=cb_1, entity_type=EventEntityType.JOB, operation=EventOperation.UPDATE, attribute_name="status"
+    )
 
     collector, args_collector = init_collector()
     event_1 = Event(
@@ -150,15 +170,18 @@ def test_process_event_with_state():
 def test_process_event_with_filter():
     global collector
     global args_collector
+
     def filt(event: Event) -> bool:
         return event.metadata.get("foo") == "bar"
 
     consumer = EventProcessor()
-    consumer.on_event(callback=cb_0,
-                      callback_args=["foo"],
-                      entity_type=EventEntityType.SCENARIO,
-                      operation=EventOperation.CREATION,
-                      filter=filt)
+    consumer.on_event(
+        callback=cb_0,
+        callback_args=["foo"],
+        entity_type=EventEntityType.SCENARIO,
+        operation=EventOperation.CREATION,
+        filter=filt,
+    )
 
     topic = _Topic(entity_type=EventEntityType.SCENARIO, operation=EventOperation.CREATION)
     assert len(consumer._topic_callbacks_map) == 1

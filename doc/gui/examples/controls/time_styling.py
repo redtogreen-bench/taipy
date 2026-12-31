@@ -22,9 +22,7 @@ color = {"color": "yellow"}
 
 page = Markdown(
     "<|{time}|time|>",
-    style={
-        ".taipy-time": {".MuiInputBase-root": {"&": color, ".MuiIconButton-root": color}}
-    },
+    style={".taipy-time": {".MuiInputBase-root": {"&": color, ".MuiIconButton-root": color}}},
 )
 
 if __name__ == "__main__":

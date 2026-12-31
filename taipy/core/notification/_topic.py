@@ -58,7 +58,4 @@ class _Topic:
         return not self.__eq__(__value)
 
     def __str__(self) -> str:
-        return (f"Topic: {self.entity_type}, "
-                f" {self.entity_id}, "
-                f" {self.operation}, "
-                f" {self.attribute_name}")
+        return f"Topic: {self.entity_type}, " f" {self.entity_id}, " f" {self.operation}, " f" {self.attribute_name}"

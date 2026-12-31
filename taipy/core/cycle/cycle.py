@@ -93,7 +93,7 @@ class Cycle(_Entity, _Labeled):
     __SEPARATOR = "_"
     _MANAGER_NAME = "cycle"
 
-    id:CycleId
+    id: CycleId
     """The unique identifier of the cycle."""
 
     def __init__(

@@ -81,7 +81,7 @@ def get_changed_files(base_branch):
         ]
         return changed_files
     except subprocess.CalledProcessError as e:
-        print(f"Error fetching changed files: {e}") # noqa: T201
+        print(f"Error fetching changed files: {e}")  # noqa: T201
         sys.exit(1)
 
 
@@ -98,10 +98,10 @@ if __name__ == "__main__":
         check_total_coverage(args.coverage_file, args.threshold)
     elif args.command == "check-changed":
         if not args.base_branch:
-            print("Error: --base-branch is required for check-changed") # noqa: T201
+            print("Error: --base-branch is required for check-changed")  # noqa: T201
             sys.exit(1)
         changed_files = get_changed_files(args.base_branch)
         if not changed_files:
-            print("No relevant Python files changed.") # noqa: T201
+            print("No relevant Python files changed.")  # noqa: T201
             sys.exit(0)
         check_changed_files_coverage(args.coverage_file, changed_files, args.threshold)

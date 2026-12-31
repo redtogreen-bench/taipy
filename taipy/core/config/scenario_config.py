@@ -197,6 +197,7 @@ class ScenarioConfig(Section):
         from importlib import util
 
         from taipy.common.logger._taipy_logger import _TaipyLogger
+
         logger = _TaipyLogger._get_logger()
 
         if not util.find_spec("matplotlib"):
@@ -205,6 +206,7 @@ class ScenarioConfig(Section):
         import matplotlib.pyplot as plt
 
         from taipy.core._entity._dag import _DAG
+
         graph = self.__build_nx_dag()
         positioned_nodes = _DAG(graph).nodes.values()
         pos = {node.entity: (node.x, node.y) for node in positioned_nodes}
@@ -212,16 +214,22 @@ class ScenarioConfig(Section):
 
         # Draw the graph
         plt.figure(figsize=(10, 10))
-        nx.draw_networkx_nodes(graph, pos,
-                               nodelist=[node for node in graph.nodes if isinstance(node, DataNodeConfig)],
-                               node_color="skyblue",
-                               node_shape="s",
-                               node_size=2000)
-        nx.draw_networkx_nodes(graph, pos,
-                               nodelist=[node for node in graph.nodes if isinstance(node, TaskConfig)],
-                               node_color="orange",
-                               node_shape="D",
-                               node_size=2000)
+        nx.draw_networkx_nodes(
+            graph,
+            pos,
+            nodelist=[node for node in graph.nodes if isinstance(node, DataNodeConfig)],
+            node_color="skyblue",
+            node_shape="s",
+            node_size=2000,
+        )
+        nx.draw_networkx_nodes(
+            graph,
+            pos,
+            nodelist=[node for node in graph.nodes if isinstance(node, TaskConfig)],
+            node_color="orange",
+            node_shape="D",
+            node_size=2000,
+        )
         nx.draw_networkx_labels(graph, pos, labels=labls)
         nx.draw_networkx_edges(graph, pos, node_size=2000, edge_color="black", arrowstyle="->", arrowsize=25)
 
@@ -250,8 +258,7 @@ class ScenarioConfig(Section):
         }
 
     @classmethod
-    def _from_dict(cls, as_dict: Dict[str, Any], id: str,
-                   config: Optional[_Config] = None) -> "ScenarioConfig":  # type: ignore
+    def _from_dict(cls, as_dict: Dict[str, Any], id: str, config: Optional[_Config] = None) -> "ScenarioConfig":  # type: ignore
         as_dict.pop(cls._ID_KEY, id)
 
         tasks = cls.__get_task_configs(as_dict.pop(cls._TASKS_KEY, []), config)

@@ -142,7 +142,7 @@ class _Adapter:
                 return (
                     add(type(result)(tpl_res), result[len(tpl_res) :])
                     if isinstance(result, (tuple, list)) and isinstance(tpl_res, (tuple, list))
-                    else tpl_res # type: ignore[reportReturnType]
+                    else tpl_res  # type: ignore[reportReturnType]
                 )
         except Exception as e:
             _warn(f"Cannot run adapter for {var_name}", e)

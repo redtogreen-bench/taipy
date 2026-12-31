@@ -20,7 +20,7 @@ def test_variable_binding(helpers, gui_server):
     gui.run(run_server=False, single_client=True)
     client = gui._server.test_client()
     client.get(f"/{Gui._JSX_URL}/test")
-    fv_set = gui._Gui__front_end_variables # type: ignore[reportAttributeAccessIssue]
+    fv_set = gui._Gui__front_end_variables  # type: ignore[reportAttributeAccessIssue]
     assert len(fv_set) == 1
     assert "x" not in fv_set
     helpers.test_cleanup()

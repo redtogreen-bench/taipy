@@ -15,7 +15,7 @@
 # -----------------------------------------------------------------------------------------
 from taipy.gui import Gui
 
-value="Item 2"
+value = "Item 2"
 
 page = """
 <|{value}|selector|lov=Item 1;Item 2;Item 3|mode=radio|>

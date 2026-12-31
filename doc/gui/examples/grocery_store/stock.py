@@ -17,9 +17,11 @@ from taipy.gui import Markdown
 # Whether stock details are displayed or not
 show_details = False
 
+
 # Compute and return the total stock value based on purchase price and stock quantity
 def compute_stock_value(data: dict[str, list[float]]) -> float:
     return sum([v * n for v, n in zip(data["Purchase"], data["Stock"])])
+
 
 # Define the Stock page as a Markdown page
 page = Markdown("""# Stock

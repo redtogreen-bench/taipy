@@ -24,6 +24,7 @@ def mock_core_get(entity_id):
         return a_datanode
     return None
 
+
 def mock_is_readable_false(entity_id):
     return False
 
