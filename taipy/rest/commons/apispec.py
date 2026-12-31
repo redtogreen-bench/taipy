@@ -9,6 +9,20 @@
 # an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the
 # specific language governing permissions and limitations under the License.
 
+import sys
+import types
+
+try:
+    import pkg_resources  # noqa: F401
+except ImportError:
+    _pkg_resources = types.ModuleType("pkg_resources")
+
+    class _Distribution:
+        version = "0.0.0"
+
+    _pkg_resources.get_distribution = lambda name: _Distribution()  # type: ignore[attr-defined]
+    sys.modules["pkg_resources"] = _pkg_resources
+
 from apispec import APISpec
 from apispec.exceptions import APISpecError
 from apispec.ext.marshmallow import MarshmallowPlugin
