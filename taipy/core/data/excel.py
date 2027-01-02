@@ -219,7 +219,7 @@ class ExcelDataNode(DataNode, _FileDataNodeMixin, _TabularDataNodeMixin):
                         res[i] = sheet_exposed_type(**dict([[h, r] for h, r in zip(header, row)]))
                 else:
                     for i, row in enumerate(res):
-                        res[i] = sheet_exposed_type(*row)
+                        res[i] = sheet_exposed_type(*row)  # type: ignore[index]
                 work_books[sheet_name] = res  # type: ignore
         finally:
             excel_file.close()
